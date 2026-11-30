@@ -1,0 +1,1 @@
+(()=>{const opening=document.querySelector('.brand-opening');if(!opening)return;const remove=()=>opening.remove();if(matchMedia('(prefers-reduced-motion:reduce)').matches)remove();else setTimeout(remove,1650);addEventListener('pageshow',e=>{if(e.persisted)remove()});})();

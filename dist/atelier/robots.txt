@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nabili-atelier.swoonyspark258.chatgpt.site/sitemap.xml
