@@ -3,3 +3,5 @@
 .search-contents,.search-checklist{padding:24px;border:1px solid #aa874c55;border-radius:20px;margin:32px 0}.search-contents li,.search-checklist li{margin:12px 0;line-height:1.6}.search-contents ul,.search-checklist ul{padding-left:22px}.search-page section[id]{scroll-margin-top:130px}
 /* Municipal directory */
 .municipality-directory input{display:block;width:100%;max-width:580px;font:inherit;color:inherit;background:transparent;border:1px solid #aa874c88;border-radius:12px;padding:16px;margin:12px 0 24px}.municipality-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.municipality-links a{font-size:1rem}.municipality-item[hidden]{display:none!important}.municipality-item{scroll-margin-top:130px}.municipality-directory li{margin:12px 0}.municipality-directory ul{padding-left:22px}@media(max-width:650px){.municipality-links{grid-template-columns:1fr 1fr;gap:18px 12px}.municipality-links a{overflow-wrap:anywhere}}
+/* Local service pages */
+.local-checklist{padding-left:22px}.local-checklist li{margin:12px 0;line-height:1.6}.search-page #lokale-aanvraag{scroll-margin-top:130px}.search-cta{max-width:100%;overflow-wrap:anywhere}

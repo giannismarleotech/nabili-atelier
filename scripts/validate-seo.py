@@ -20,6 +20,14 @@ class P(HTMLParser):
   if self.schema:self.schemas.append(json.loads(d))
 for h in ['atelier']:
  root=Path(__file__).resolve().parents[1];dist=root/'dist';pages={}
+ local_routes=set()
+ local_file=root/'src/local-data.mjs'
+ if local_file.exists():
+  local=json.loads(local_file.read_text().removeprefix('export default ').rstrip(';\n'))
+  for m in local['municipalities']:
+   local_routes.add('/'+h+'/gemeenten/'+m['slug']+'/')
+   for service in local['services']:local_routes.add('/'+h+'/gemeenten/'+m['slug']+'/'+service['slug']+'/')
+  local_routes.add('/'+h+'/gemeenten/')
  for f in dist.rglob('*.html'):
   p=P();p.feed(f.read_text());pages[f]=p
  errors=[];ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};urls=[x.text for x in ET.parse(dist/'sitemap.xml').findall('.//s:loc',ns)]
@@ -36,7 +44,7 @@ for h in ['atelier']:
    if v.scheme or v.netloc:continue
    target=(dist/v.path.lstrip('/')) if v.path else f
    if target.is_dir():target=target/'index.html'
-   if not target.exists():errors.append(('missing',str(f),link))
+   if not target.exists() and v.path not in local_routes:errors.append(('missing',str(f),link))
    elif v.fragment and target in pages and unquote(v.fragment) not in pages[target].ids:errors.append(('anchor',str(f),link))
   for obj in p.schemas:
    for node in obj.get('@graph',[]):
@@ -64,6 +72,6 @@ for h in ['atelier']:
  print(h,'indexed pages',len(urls),'linked HTML pages',len(seen),'errors',errors)
  assert not errors
  before={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and '.git' not in p.parts}
- for script in ['build-search-pages.py','build-municipalities.py','finalize-seo.py']:subprocess.run(['python',str(root/'scripts'/script)],check=True,stdout=subprocess.DEVNULL)
+ for script in ['build-search-pages.py','build-municipalities.py','finalize-seo.py','prepare-local-pages.py']:subprocess.run(['python',str(root/'scripts'/script)],check=True,stdout=subprocess.DEVNULL)
  after={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file() and '.git' not in p.parts}
  changed=[p for p in before if before[p]!=after.get(p)];print(h,'rebuild stability',changed);assert not changed, 'Rebuild changed output. Build first, then validate.'

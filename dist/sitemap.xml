@@ -265,61 +265,13 @@
     </image:image>
   </url>
   <url>
-    <loc>https://nabili-atelier.be/atelier/regios/aalter/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://nabili-atelier.be/atelier/regios/antwerpen/</loc>
     <image:image>
       <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://nabili-atelier.be/atelier/regios/deinze/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/eeklo/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/evergem/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/gent/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/lievegem/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://nabili-atelier.be/atelier/regios/limburg/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/maldegem/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/nazareth-de-pinte/</loc>
     <image:image>
       <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
     </image:image>
@@ -337,12 +289,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://nabili-atelier.be/atelier/regios/sint-martens-latem/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
     <loc>https://nabili-atelier.be/atelier/regios/vlaams-brabant/</loc>
     <image:image>
       <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
@@ -350,12 +296,6 @@
   </url>
   <url>
     <loc>https://nabili-atelier.be/atelier/regios/west-vlaanderen/</loc>
-    <image:image>
-      <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://nabili-atelier.be/atelier/regios/zulte/</loc>
     <image:image>
       <image:loc>https://nabili-atelier.be/assets/marleo-original.svg</image:loc>
     </image:image>
