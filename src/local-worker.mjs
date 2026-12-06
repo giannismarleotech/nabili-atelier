@@ -1,3 +1,4 @@
+import {enhance} from './search-visuals.mjs';
 import data from './local-data.mjs';
 const {house,brand,base,services,municipalities,regions,beforeMain,afterMain,business}=data;
 const root=`/${house}/gemeenten/`;
@@ -54,7 +55,7 @@ function render(m,s){
  }
  head=head.replace('</head>',`<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>${!m?'<script defer src="/municipalities.js"></script>':''}</head>`);
  const trail=crumbs.map((c,i)=>i===crumbs.length-1?`<span aria-current="page">${escape(c.name)}</span>`:`<a href="${c.url}">${escape(c.name)}</a><span>/</span>`).join('');
- return head+`<main id="main" class="search-page"><nav class="search-crumbs" aria-label="Broodkruimel">${trail}</nav><h1>${escape(title)}</h1><p class="search-lead">${escape(description)}</p>${content}</main>`+afterMain;
+ return enhance(head+`<main id="main" class="search-page"><nav class="search-crumbs" aria-label="Broodkruimel">${trail}</nav><h1>${escape(title)}</h1><p class="search-lead">${escape(description)}</p>${content}</main>`+afterMain);
 }
 export function allRoutes(){return [root,...municipalities.flatMap(m=>[cityPath(m),...services.map(s=>servicePath(m,s))])];}
 export function sitemap(){return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+allRoutes().map(p=>`<url><loc>${base+p}</loc></url>`).join('')+'</urlset>';}

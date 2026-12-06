@@ -107,3 +107,7 @@ for house in ['atelier']:
  (dist/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in allurls)+'</urlset>\n')
  if (root/'sitemap.xml').exists():(root/'sitemap.xml').write_text((dist/'sitemap.xml').read_text())
  print(house,len(urls),'generated search pages')
+
+# Apply the shared homepage photography and visual style after generation.
+import subprocess
+subprocess.run(['node',str(root/'scripts/style-search-pages.mjs')],check=True)

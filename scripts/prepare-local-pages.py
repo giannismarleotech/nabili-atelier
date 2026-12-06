@@ -67,3 +67,7 @@ print(h,'municipality pages',len(municipalities),'service pages',len(municipalit
 cssfile=dist/'search-pages.css'
 css=cssfile.read_text().split('/* Local service pages */')[0]
 cssfile.write_text(css+'/* Local service pages */\n.local-checklist{padding-left:22px}.local-checklist li{margin:12px 0;line-height:1.6}.search-page #lokale-aanvraag{scroll-margin-top:130px}.search-cta{max-width:100%;overflow-wrap:anywhere}\n')
+
+# Apply the shared homepage photography and visual style after generation.
+import subprocess
+subprocess.run(['node',str(root/'scripts/style-search-pages.mjs')],check=True)
