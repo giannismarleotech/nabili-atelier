@@ -5,12 +5,14 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    "run_worker_first": [
-      "/atelier/gemeenten",
-      "/atelier/gemeenten/*",
-      "/atelier/regios/*",
-      "/sitemap-gemeenten.xml"
-    ]
+    "run_worker_first": true
   },
-  "main": "src/local-worker.mjs"
+  "main": "src/studio.mjs",
+  "d1_databases": [
+    {
+      "binding": "STUDIO",
+      "database_name": "nabili-studio",
+      "database_id": "bab1c71b-e6b7-4d71-b3e7-00fecc67160d"
+    }
+  ]
 }
